@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* =========================
+   LIGHT THEME (Lovable RGB)
+========================= */
+:root {
+  --radius: 0.75rem;
+  
+  --background: rgb(254, 251, 248);
+  --foreground: rgb(34, 24, 18);
+
+  --card: rgb(255, 255, 255);
+  --card-foreground: rgb(34, 24, 18);
+  --popover: rgb(255, 255, 255);
+  --popover-foreground: rgb(34, 24, 18);
+
+  --primary: rgb(198, 78, 49);
+  --primary-foreground: rgb(254, 251, 248);
+  --primary-hover: rgb(215, 95, 65); 
+
+  --secondary: rgb(248, 236, 224);
+  --secondary-foreground: rgb(53, 37, 27);
+
+  --muted: rgb(246, 241, 235);
+  --muted-foreground: rgb(114, 102, 94);
+
+  --accent: rgb(251, 227, 205);
+  --accent-foreground: rgb(62, 32, 21);
+
+  --destructive: rgb(223, 34, 37);
+  --destructive-foreground: rgb(254, 251, 248);
+
+  --success: rgb(58, 168, 91);
+  --success-foreground: rgb(254, 251, 248);
+  --warning: rgb(239, 168, 49);
+  --warning-foreground: rgb(34, 24, 18);
+
+  --border: rgb(231, 224, 217);
+  --input: rgb(231, 224, 217);
+  --ring: rgb(198, 78, 49);
+
+  --sidebar: rgb(253, 249, 244);
+  --sidebar-foreground: rgb(49, 38, 32);
+}
+
+/* =========================
+   DARK THEME (Lovable RGB)
+========================= */
+.dark {
+  --background: rgb(21, 14, 10);
+  --foreground: rgb(243, 241, 238);
+
+  --card: rgb(34, 24, 19);
+  --card-foreground: rgb(243, 241, 238);
+  --popover: rgb(34, 24, 19);
+  --popover-foreground: rgb(243, 241, 238);
+
+  --primary: rgb(238, 133, 69);
+  --primary-foreground: rgb(25, 15, 10);
+  --primary-hover: rgb(245, 155, 100);
+
+  --secondary: rgb(49, 38, 32);
+  --secondary-foreground: rgb(243, 241, 238);
+
+  --muted: rgb(43, 34, 28);
+  --muted-foreground: rgb(168, 156, 146);
+
+  --accent: rgb(68, 45, 32);
+  --accent-foreground: rgb(243, 241, 238);
+
+  --destructive: rgb(241, 78, 70);
+  --destructive-foreground: rgb(254, 251, 248);
+
+  --success: rgb(76, 184, 106);
+  --success-foreground: rgb(25, 15, 10);
+  --warning: rgb(239, 168, 49);
+  --warning-foreground: rgb(25, 15, 10);
+
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgb(238, 133, 69);
+
+  --sidebar: rgb(29, 20, 15);
+  --sidebar-foreground: rgb(243, 241, 238);
+}
+
+/* =========================
+   TAILWIND CONFIGURATION
+========================= */
+@theme {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-error: var(--destructive);
+  --color-error-foreground: var(--destructive-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}

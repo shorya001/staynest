@@ -1,0 +1,41 @@
+import Header from "./Header";
+import Sidebar from "./Sidebar";
+import BottomNav from "./BottomNav";
+import { Outlet } from "react-router-dom";
+
+function AppLayout() {
+  return (
+    // Fixed: added overflow-hidden to contain layout scroll scopes perfectly
+    <div className="h-screen w-screen flex flex-col md:flex-row bg-background text-foreground overflow-hidden">
+
+      {/* SIDEBAR (desktop only) */}
+      {/* Fixed: removed double-border nesting, matching size directly to child */}
+      <div className="hidden md:block md:w-64 h-full shrink-0">
+        <Sidebar />
+      </div>
+
+      {/* MAIN AREA */}
+      <div className="flex flex-1 flex-col h-full min-w-0">
+
+        {/* HEADER */}
+        {/* Fixed: changed h-14 to h-16 to perfectly snap alongside the Sidebar logo border line */}
+        <header className="h-16 border-b border-border bg-card shrink-0">
+          <Header />
+        </header>
+
+        {/* PAGE CONTENT */}
+        <main className="flex-1 overflow-y-auto p-6 bg-background">
+          <Outlet />
+        </main>
+
+        {/* BOTTOM NAV (mobile only) */}
+        <div className="md:hidden h-16 border-t border-border bg-card shrink-0">
+          <BottomNav />
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+export default AppLayout;
