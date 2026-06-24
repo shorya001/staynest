@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Building from './pages/Building'
 import Dashboard from './pages/Dashboard'
 import AppLayout from './ui/AppLayout'
+import { DarkModeContextProvider } from './context/darkModeContext'
 
 const Router = createBrowserRouter(
   [
@@ -27,7 +28,9 @@ function App() {
 
   return (
    <>
+   <DarkModeContextProvider>
    <RouterProvider router={Router} />
+   </DarkModeContextProvider>
 
    </>
   )

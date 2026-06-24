@@ -30,7 +30,7 @@ function AppLayout() {
 
         {/* BOTTOM NAV (mobile only) */}
         <div className="md:hidden h-16 border-t border-border bg-card shrink-0">
-          <BottomNav />
+          <BottomNav onMenuClick={() => {}} />
         </div>
 
       </div>
