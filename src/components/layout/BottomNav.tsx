@@ -1,6 +1,6 @@
 import { useLocation, Link } from 'react-router-dom';
 import { HiDotsHorizontal } from 'react-icons/hi';
-import { MOBILE_BOTTOM_TABS } from '../config/navConfig.jsx';
+import { MOBILE_BOTTOM_TABS } from '../../config/navConfig.jsx';
 
 export default function BottomNav({ onMenuClick }) {
   const location = useLocation();

@@ -9,7 +9,7 @@ export const ALL_NAV_ITEMS = [
   { label: "Rooms", icon: <HiHome size={20} />, path: "/rooms" },
   { label: "Payments", icon: <HiCurrencyRupee size={20} />, path: "/payments" },
   { label: "Invoices", icon: <HiHome size={20} />, path: "/invoices" },
-  // ... rest of your 15 items
+
 ];
 
 // 2. QUICK LINKS ONLY (Used by the BottomNav Component)

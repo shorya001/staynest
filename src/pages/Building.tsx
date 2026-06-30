@@ -1,7 +1,4 @@
-import React from 'react'
-
+import BuildingsDetails from "../features/buildings/BuildingsDetails";
 export default function Building() {
-  return (
-    <div>Building</div>
-  )
+  return <BuildingsDetails />;
 }

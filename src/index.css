@@ -1,7 +1,13 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+/* Custom dark variant selector for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================
-   LIGHT THEME (Lovable RGB)
+   LIGHT THEME 
 ========================= */
 :root {
   --radius: 0.75rem;
@@ -41,10 +47,23 @@
 
   --sidebar: rgb(253, 249, 244);
   --sidebar-foreground: rgb(49, 38, 32);
+  
+  /* Charts and Sidebar items added by shadcn */
+  --chart-1: rgb(198, 78, 49);
+  --chart-2: rgb(215, 95, 65);
+  --chart-3: rgb(114, 102, 94);
+  --chart-4: rgb(239, 168, 49);
+  --chart-5: rgb(58, 168, 91);
+  --sidebar-primary: rgb(198, 78, 49);
+  --sidebar-primary-foreground: rgb(254, 251, 248);
+  --sidebar-accent: rgb(251, 227, 205);
+  --sidebar-accent-foreground: rgb(62, 32, 21);
+  --sidebar-border: rgb(231, 224, 217);
+  --sidebar-ring: rgb(198, 78, 49);
 }
 
 /* =========================
-   DARK THEME (Lovable RGB)
+   DARK THEME 
 ========================= */
 .dark {
   --background: rgb(21, 14, 10);
@@ -82,55 +101,77 @@
 
   --sidebar: rgb(29, 20, 15);
   --sidebar-foreground: rgb(243, 241, 238);
+  
+  --chart-1: rgb(238, 133, 69);
+  --chart-2: rgb(245, 155, 100);
+  --chart-3: rgb(168, 156, 146);
+  --chart-4: rgb(239, 168, 49);
+  --chart-5: rgb(76, 184, 106);
+  --sidebar-primary: rgb(238, 133, 69);
+  --sidebar-primary-foreground: rgb(25, 15, 10);
+  --sidebar-accent: rgb(68, 45, 32);
+  --sidebar-accent-foreground: rgb(243, 241, 238);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: rgb(238, 133, 69);
 }
 
 /* =========================
-   TAILWIND CONFIGURATION
+   TAILWIND V4 CONFIGURATION
 ========================= */
 @theme {
+  /* Radii */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
 
+  /* Core Colors mapped cleanly to native CSS variables */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
-  
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-
-  --color-error: var(--destructive);
-  --color-error-foreground: var(--destructive-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  
+
+  /* Sidebar configuration mapping */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Charts configuration mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Typography / Fonts */
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-heading: var(--font-sans);
 }
 
 /* =========================
@@ -139,9 +180,14 @@
 @layer base {
   * {
     border-color: var(--color-border);
+    @apply border-border outline-ring/50;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }

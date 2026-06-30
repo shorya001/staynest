@@ -1,5 +1,3 @@
-
-
 export default function ButtonIcon({icon,onClick}:{icon:React.ReactNode,onClick:()=>void}) {
   return (
     

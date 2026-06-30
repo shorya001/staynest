@@ -3,8 +3,10 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 import Building from './pages/Building'
 import Dashboard from './pages/Dashboard'
-import AppLayout from './ui/AppLayout'
-import { DarkModeContextProvider } from './context/darkModeContext'
+import AppLayout from './components/layout/AppLayout'
+import { DarkModeContextProvider } from './context/DarkModeContext'
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import AppToaster from './components/shared/AppToaster'
 
 const Router = createBrowserRouter(
   [
@@ -25,11 +27,23 @@ const Router = createBrowserRouter(
 )
 
 function App() {
+  
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 10 * 1000,
+     
+      },
+    },
+  });
 
   return (
    <>
    <DarkModeContextProvider>
-   <RouterProvider router={Router} />
+    <QueryClientProvider client={queryClient}>
+       <RouterProvider router={Router} />
+       <AppToaster/>
+    </QueryClientProvider>
    </DarkModeContextProvider>
 
    </>

@@ -1,4 +1,4 @@
-import DarkModeToggle from './DarkModeToggle'
+import DarkModeToggle from "../shared/DarkModeToggle";
 
 export default function Header() {
   return (

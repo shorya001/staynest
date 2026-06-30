@@ -1,18 +1,25 @@
 import { Link, useLocation } from "react-router-dom";
-import { ALL_NAV_ITEMS } from "../config/navConfig.jsx";
-
+import { ALL_NAV_ITEMS } from "../../config/navConfig.jsx";
+import { useDarkMode } from "@/context/DarkModeContext.js";
 
 export default function Sidebar() {
   const location = useLocation();
+  const { darkMode } = useDarkMode();
 
   return (
     <aside className="h-full w-64 flex flex-col bg-sidebar text-sidebar-foreground border-r border-border">
 
-      {/* LOGO AREA */}
-      <div className="h-16 flex items-center px-5 border-b border-border">
-        <h1 className="text-lg font-bold tracking-tight text-sidebar-foreground">
-          PG Manager
-        </h1>
+      <div className="h-16 flex items-center px-5 border-b border-border shrink-0">
+        <div className="flex items-center gap-3 w-full">
+          <img 
+            src={darkMode ? "/StayNestLogo-dark.png" : "/StayNestLogo-light.png"} 
+            alt="Stay Nest Logo" 
+            className="h-11 w-auto object-contain shrink-0"
+          />
+          <span className="text-xl font-bold tracking-tight text-foreground">
+            StayNest
+          </span>
+        </div>
       </div>
 
       {/* NAVIGATION LINKS */}
