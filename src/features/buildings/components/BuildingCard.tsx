@@ -1,9 +1,12 @@
 import { Building2, MapPin, Layers, DoorOpen, Users } from "lucide-react";
 import ActionMenu from "./BuildingActionsMenu";
-import { useBuildingUI } from "./BuildingUiContext";
+import { useBuildingUI } from "../BuildingUiContext";
+import { useNavigate } from "react-router-dom";
+import { memo } from "react";
 
-export default function BuildingCard({ building }) {
+function BuildingCard({ building }) {
   const { openViewMode, openEditMode ,openDeleteModal} = useBuildingUI();
+  const navigate = useNavigate();
   
   function handleAction(action: string) {
     switch (action) {
@@ -21,9 +24,13 @@ export default function BuildingCard({ building }) {
     }
   }
 
+  function handleNavigation() {
+    navigate(`/buildings/${building.id}/floor`);
+  }
+
   return (
     <div 
-      onClick={() => openViewMode(building)}
+      onClick={() => handleNavigation()}
       className="group cursor-pointer rounded-2xl border-2 bg-card text-card-foreground overflow-hidden transition-all duration-200 hover:shadow-md border-border"
     >
       <div className="p-4 space-y-4">
@@ -81,3 +88,5 @@ export default function BuildingCard({ building }) {
     </div>
   );
 }
+
+export default memo(BuildingCard);

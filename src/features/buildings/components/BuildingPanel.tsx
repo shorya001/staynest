@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
-import SidePanel from "../../components/shared/SidePanel";
+import SidePanel from "../../../components/shared/SidePanel";
 import BuildingForm from "./BuildingForm";
-import useEditBuilding from "./useEditBuilding";
-import { useBuildingUI } from "./BuildingUiContext";
-import useCreateBuilding from "./useCreateBuilding";
+import useEditBuilding from "../hooks/useEditBuilding";
+import { useBuildingUI } from "../BuildingUiContext";
+import useCreateBuilding from "../hooks/useCreateBuilding";
 
 function BuildingPanel() {
   const {
@@ -27,7 +27,6 @@ function BuildingPanel() {
   const isFormDisabled = !isEdit || isSubmitting;
 
   function onFormSubmit(data: any) {
-    console.log("Form Data Submitted:", data);
     if (isCreateMode) {
       createBuilding(data, {
         onSuccess: () => {
@@ -36,7 +35,7 @@ function BuildingPanel() {
       });
     } else {
       editBuilding(
-        { id: building?.id, ...data },
+        { id: building?.id, building_obj:{...data} },
         {
           onSuccess: () => {
             setIsEdit(false); // Back to read-only summary display mode

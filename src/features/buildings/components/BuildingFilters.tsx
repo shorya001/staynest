@@ -1,7 +1,7 @@
 import { SlidersHorizontal, ArrowUpDown } from "lucide-react"; 
 import SearchBar from "@/components/shared/SearchBar";
-import ToggleLayout from "@/features/buildings/ToggleLayout";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import ToggleLayout from "@/components/shared/ToggleLayout";
 
 interface BuildingFiltersProps {
   searchValue: string;
@@ -29,7 +29,7 @@ export default function BuildingFilters({
     return (
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between w-full">
         
-        <div className="w-full sm:flex-1 sm:max-w-xl">
+        <div className="w-full sm:flex-1 ">
           <SearchBar 
             value={searchValue} 
             placeholder="Search Building by name..." 

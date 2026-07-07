@@ -1,4 +1,4 @@
-import BuildingsDetails from "../features/buildings/BuildingsDetails";
+import BuildingsDetailsScreen from "../features/buildings/screens/BuildingsDetailsScreen";
 export default function Building() {
-  return <BuildingsDetails />;
+  return <BuildingsDetailsScreen />;
 }

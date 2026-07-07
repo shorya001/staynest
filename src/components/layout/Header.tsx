@@ -1,5 +1,5 @@
 import { ChevronRight, Bell, User, Menu } from "lucide-react";
-import { useLocation, Link } from "react-router-dom";
+import { Link, useMatches } from "react-router-dom"; 
 import DarkModeToggle from "../shared/DarkModeToggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,9 +15,19 @@ interface HeaderProps {
   onToggleSidebar: () => void;
 }
 
+// 🟢 Custom Type Definition for our Router Handle Structure
+interface RouteHandle {
+  breadcrumb: string | ((data: { buildingName?: string }) => string);
+}
+
 export default function Header({ onToggleSidebar }: HeaderProps) {
-  const location = useLocation();
-  const pathnames = location.pathname.split("/").filter((x) => x);
+  // 🟢 Extracting all active matched routes instead of manual URL splitting
+  const matches = useMatches();
+
+  // 🟢 Filter out only the routes that explicitly have a breadcrumb handle configuration
+  const breadcrumbs = matches.filter(
+    (match) => match.handle && (match.handle as RouteHandle).breadcrumb
+  );
 
   return (
     <div className="flex justify-between items-center px-4 md:px-6 h-full w-full bg-card border-b border-border">
@@ -25,7 +35,6 @@ export default function Header({ onToggleSidebar }: HeaderProps) {
       {/* LEFT SIDE: Toggle Button + Brand/Breadcrumbs */}
       <div className="flex items-center gap-3">
         
-        {/* 🟢 FIXED: Toggle Button visible ONLY on Big Screens (md:flex) */}
         <Button
           variant="ghost"
           size="icon"
@@ -36,29 +45,30 @@ export default function Header({ onToggleSidebar }: HeaderProps) {
         </Button>
 
         <div className="flex flex-col justify-center">
-          <h1 className="text-base font-bold text-foreground leading-none">
-            PG Manager
-          </h1>
           
           {/* BREADCRUMB PIPELINE */}
-          <nav className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground mt-1.5 capitalize">
-            <Link to="/" className="hover:text-foreground transition-colors">
-              Home
-            </Link>
-            {pathnames.map((name, index) => {
-              const routeTo = `/${pathnames.slice(0, index + 1).join("/")}`;
-              const isLast = index === pathnames.length - 1;
+          <nav className="flex items-center gap-1 text-sm font-light text-muted-foreground  capitalize">
+            {breadcrumbs.map((match, index) => {
+              const handle = match.handle as RouteHandle;
+              const isLast = index === breadcrumbs.length - 1;
+
+              // 🟢 MAGIC RUNTIME EVALUATION: Check if breadcrumb is a function or static string
+              const displayLabel = typeof handle.breadcrumb === "function"
+                ? handle.breadcrumb({ buildingName: "Om Residency" }) // Mock name fallback data for now
+                : handle.breadcrumb;
 
               return (
-                <div key={routeTo} className="flex items-center gap-1">
-                  <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />
+                <div key={match.id} className="flex items-center gap-1">
+                  {/* Drop chevron separator from the very first element */}
+                  {index > 0 && <ChevronRight className="h-3 w-3 shrink-0 text-muted-foreground/60" />}
+                  
                   {isLast ? (
                     <span className="text-foreground font-semibold truncate max-w-[120px]">
-                      {name.replace(/-/g, " ")}
+                      {displayLabel}
                     </span>
                   ) : (
-                    <Link to={routeTo} className="hover:text-foreground transition-colors truncate max-w-[120px]">
-                      {name.replace(/-/g, " ")}
+                    <Link to={match.pathname} className="hover:text-foreground transition-colors truncate max-w-[120px]">
+                      {displayLabel}
                     </Link>
                   )}
                 </div>

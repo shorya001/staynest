@@ -1,20 +1,17 @@
-import { HiHome, HiOutlineOfficeBuilding, HiCog, HiCurrencyRupee } from "react-icons/hi";
+import { LayoutDashboard, Building2, Settings, Users, DoorOpen, IndianRupee, FileText } from "lucide-react";
 
-// 1. ALL ITEMS (Used by the Sidebar Component)
 export const ALL_NAV_ITEMS = [
-  { label: "Dashboard", icon: <HiHome size={20} />, path: "/" },
-  { label: "Building", icon: <HiOutlineOfficeBuilding size={20} />, path: "/building" },
-  { label: "Settings", icon: <HiCog size={20} />, path: "/settings" },
-  { label: "Tenants", icon: <HiHome size={20} />, path: "/tenants" },
-  { label: "Rooms", icon: <HiHome size={20} />, path: "/rooms" },
-  { label: "Payments", icon: <HiCurrencyRupee size={20} />, path: "/payments" },
-  { label: "Invoices", icon: <HiHome size={20} />, path: "/invoices" },
-
+  { label: "Dashboard", icon: <LayoutDashboard size={20} />, path: "/" },
+  { label: "Building", icon: <Building2 size={20} />, path: "/buildings" },
+  { label: "Settings", icon: <Settings size={20} />, path: "/settings" },
+  { label: "Tenants", icon: <Users size={20} />, path: "/tenants" },
+  { label: "Rooms", icon: <DoorOpen size={20} />, path: "/rooms" },
+  { label: "Payments", icon: <IndianRupee size={20} />, path: "/payments" },
+  { label: "Invoices", icon: <FileText size={20} />, path: "/invoices" },
 ];
 
-// 2. QUICK LINKS ONLY (Used by the BottomNav Component)
 export const MOBILE_BOTTOM_TABS = [
-  { label: "Home", icon: <HiHome size={25} />, path: "/" },
-  { label: "Building", icon: <HiOutlineOfficeBuilding size={25} />, path: "/building" },
-  { label: "Payments", icon: <HiCurrencyRupee size={25} />, path: "/payments" },
+  { label: "Home", icon: <LayoutDashboard size={25} />, path: "/" },
+  { label: "Building", icon: <Building2 size={25} />, path: "/buildings" },
+  { label: "Payments", icon: <IndianRupee size={25} />, path: "/payments" },
 ];

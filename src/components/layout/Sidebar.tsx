@@ -7,6 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useEffect } from "react";
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -15,6 +16,10 @@ interface SidebarProps {
 export default function Sidebar({ isCollapsed }: SidebarProps) {
   const location = useLocation();
   const { darkMode } = useDarkMode();
+
+  useEffect(() => {
+    console.log("Sidebar mounted");
+  });
 
   return (
     <TooltipProvider delayDuration={50}>
@@ -39,7 +44,10 @@ export default function Sidebar({ isCollapsed }: SidebarProps) {
 
         <nav className="flex-1 p-3 flex flex-col gap-1 overflow-y-auto custom-scrollbar">
           {ALL_NAV_ITEMS.map((item) => {
-            const isActive = location.pathname === item.path;
+            const isActive =
+              item.path === "/"
+                ? location.pathname === "/"
+                : location.pathname.startsWith(item.path);
 
             const linkContent = (
               <Link

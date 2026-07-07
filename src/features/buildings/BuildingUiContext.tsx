@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useMemo, useState } from "react";
 
 type LayoutType = "card" | "list";
 
@@ -74,22 +74,32 @@ export function BuildingUIProvider({ children }: { children: React.ReactNode }) 
     setTargetedBuilding(null);
   }
 
-  const value: BuildingUIContextType = {
-    isOpen,
-    isEdit,
-    selectedBuilding,
-    layout,
-    isDeleteOpen,
-    targetedBuilding,
-    openViewMode,
-    openEditMode,
-    openCreateMode,
-    closePanel,
-    setIsEdit,
-    changeLayout,
-    openDeleteModal,
-    closeDeleteModal,
-  };
+  const value = useMemo(
+    () => ({
+      isOpen,
+      isEdit,
+      selectedBuilding,
+      layout,
+      isDeleteOpen,
+      targetedBuilding,
+      openViewMode,
+      openEditMode,
+      openCreateMode,
+      closePanel,
+      setIsEdit,
+      changeLayout,
+      openDeleteModal,
+      closeDeleteModal,
+    }),
+    [
+      isOpen,
+      isEdit,
+      selectedBuilding,
+      layout,
+      isDeleteOpen,
+      targetedBuilding,
+    ]
+  );
 
   return (
     <BuildingUIContext.Provider value={value}>
