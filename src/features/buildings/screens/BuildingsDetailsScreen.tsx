@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { LayoutGrid, List, Plus } from "lucide-react";
 import useBuildings from "../hooks/useBuildings";
-import BuildingPanel from "../components/BuildingPanel";
-import BuildingFilters from "../components/BuildingFilters";
+import BuildingPanel from "../components/building/BuildingPanel";
+import BuildingFilters from "../components/building/BuildingFilters";
 import ConfirmModal from "@/components/shared/ConfirmModal";
 import { Button } from "@/components/ui/button";
 import { BuildingUIProvider, useBuildingUI } from "../BuildingUiContext";
 import useDeleteBuilding from "../hooks/useDeleteBuilding";
-import BuildingView from "../components/BuildingView";
+import BuildingView from "../components/building/BuildingView";
 
 const layoutOptions = [
   { value: "card", icon: LayoutGrid },

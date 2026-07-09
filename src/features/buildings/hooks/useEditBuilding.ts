@@ -1,4 +1,4 @@
-import { updateBuilding } from "@/features/buildings/BuildingApi";
+import { updateBuilding } from "@/features/buildings/api/BuildingApi";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 

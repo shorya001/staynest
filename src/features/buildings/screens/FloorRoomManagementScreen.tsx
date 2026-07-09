@@ -1,30 +1,34 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import AppSpinner from "@/components/shared/AppSpinner";
-import FloorManagement from "../modules/floor/components/FloorManagement";
-import RoomManagement from "../modules/room/components/RoomManagement";
+import FloorManagement from "../components/floor/FloorManagement";
+import RoomManagement from "../components/room/RoomManagement";
 import useBuildingDetails from "../hooks/useBuildingDetails";
 import useIsMobile from "@/hooks/useIsMobile";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+// import FloorRoomSidePanel from "../FloorRoomSidePanel";
 
 function FloorRoomManagementScreen() {
-  const { buildingId, floorId } = useParams<{ buildingId: string; floorId: string }>();
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  
+ 
+  const { buildingId, floorId } = useParams<{ buildingId: string; floorId: string }>();
   const { data: buildingData, isPending, error } = useBuildingDetails(buildingId || "");
+   
 
-  const selectedFloor = buildingData?.floors.find((f) => String(f.id) === String(floorId)) || null;
-
+  
   useEffect(() => {
     if (isMobile) return;
-
+    
     if (buildingData?.floors && buildingData.floors.length > 0 && !floorId) {
       navigate(`/buildings/${buildingId}/floor/${buildingData.floors[0].id}`, { replace: true });
     }
   }, [buildingData, floorId, isMobile, buildingId, navigate]);
-
+  
+  const selectedFloor = buildingData?.floors.find((f) => String(f.id) === String(floorId)) || null;
+  
+  
   if (isPending) return <AppSpinner />;
   if (error || !buildingData) {
     return <div className="p-6 text-center text-destructive">Error loading building dataset.</div>;
@@ -87,6 +91,7 @@ function FloorRoomManagementScreen() {
         </div>
 
       </div>
+         {/* <FloorRoomSidePanel/> */}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { deleteBuilding as deleteBuildingApi } from "@/features/buildings/BuildingApi";
+import { deleteBuilding as deleteBuildingApi } from "@/features/buildings/api/BuildingApi";
 import toast from "react-hot-toast";
 
 export default function useDeleteBuilding() {

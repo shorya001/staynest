@@ -1,4 +1,4 @@
-import { getBuildings } from "@/features/buildings/BuildingApi"
+import { getBuildings } from "@/features/buildings/api/BuildingApi"
 import { useQuery } from "@tanstack/react-query"
 
 function useBuildings(){

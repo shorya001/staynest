@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
-import SidePanel from "../../../components/shared/SidePanel";
+import SidePanel from "../../../../components/shared/SidePanel";
 import BuildingForm from "./BuildingForm";
-import useEditBuilding from "../hooks/useEditBuilding";
-import { useBuildingUI } from "../BuildingUiContext";
-import useCreateBuilding from "../hooks/useCreateBuilding";
+import useEditBuilding from "../../hooks/useEditBuilding";
+import { useBuildingUI } from "../../BuildingUiContext";
+import useCreateBuilding from "../../hooks/useCreateBuilding";
 
 function BuildingPanel() {
   const {

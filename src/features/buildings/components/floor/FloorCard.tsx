@@ -1,11 +1,9 @@
 import ButtonIcon from "@/components/shared/ButtonIcon";
 import { LucideLayers, Edit2, Trash2 } from "lucide-react";
+import type { FloorUi } from "../../types/floor.ui.types";
 
 interface FloorCardProps {
-  floor: {
-    floor_name: string;
-    floor_number: number | string;
-  };
+  floor:FloorUi
   isSelected: boolean;
   onEdit?: () => void;
   onDelete?: () => void;
@@ -43,12 +41,12 @@ export default function FloorCard({
 
         <div className="flex flex-col min-w-0">
           <span className="text-sm font-semibold tracking-tight text-foreground truncate">
-            {floor.floor_name}
+            {floor.floorName}
           </span>
           <span
             className={`text-xs ${isSelected ? "text-primary/80 font-medium" : "text-muted-foreground/80"}`}
           >
-            Level {floor.floor_number}
+            Level {floor.floorNumber}
           </span>
         </div>
       </div>

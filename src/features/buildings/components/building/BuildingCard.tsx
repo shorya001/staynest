@@ -1,6 +1,6 @@
 import { Building2, MapPin, Layers, DoorOpen, Users } from "lucide-react";
 import ActionMenu from "./BuildingActionsMenu";
-import { useBuildingUI } from "../BuildingUiContext";
+import { useBuildingUI } from "../../BuildingUiContext";
 import { useNavigate } from "react-router-dom";
 import { memo } from "react";
 

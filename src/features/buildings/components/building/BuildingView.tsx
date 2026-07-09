@@ -1,4 +1,4 @@
-import { useBuildingUI } from "../BuildingUiContext";
+import { useBuildingUI } from "../../BuildingUiContext";
 import BuildingCardGrid from "./BuildingCardGrid";
 import BuildingTable from "./BuildingTable";
 

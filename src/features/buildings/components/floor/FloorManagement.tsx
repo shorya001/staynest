@@ -1,7 +1,7 @@
 import { useState } from "react";
-import type { FloorUi } from "../types/floor.types";
 import FloorHeader from "./FloorHeader";
 import FloorList from "./FloorList";
+import type { FloorUi } from "../../types/floor.ui.types";
 
 interface FloorManagementProps {
   floors: FloorUi[];
@@ -17,7 +17,7 @@ function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManageme
 
   const filteredFloors = floors.filter((floor) => {
     // Search Query Match (Checks Floor Name)
-    const matchesSearch = floor.floor_name
+    const matchesSearch = floor.floorName
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
 
@@ -32,16 +32,16 @@ function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManageme
 
   const sortedFloors = [...filteredFloors].sort((a, b) => {
     if (sortBy === "floor-asc") {
-      return Number(a.floor_number) - Number(b.floor_number);
+      return Number(a.floorNumber) - Number(b.floorNumber);
     }
     if (sortBy === "floor-desc") {
-      return Number(b.floor_number) - Number(a.floor_number);
+      return Number(b.floorNumber) - Number(a.floorNumber);
     }
     if (sortBy === "name-asc") {
-      return a.floor_name.localeCompare(b.floor_name);
+      return a.floorName.localeCompare(b.floorName);
     }
     if (sortBy === "name-desc") {
-      return b.floor_name.localeCompare(a.floor_name);
+      return b.floorName.localeCompare(a.floorName);
     }
     return 0;
   });

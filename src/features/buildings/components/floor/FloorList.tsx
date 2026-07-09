@@ -1,4 +1,5 @@
-import type { FloorUi } from "../types/floor.types";
+
+import type { FloorUi } from "../../types/floor.ui.types";
 import FloorCard from "./FloorCard";
 
 interface FloorListProps {
@@ -15,7 +16,7 @@ export default function FloorList({ floors, selectedFloor, onSelectFloor }: Floo
 
         return (
           <FloorCard 
-            key={floor.id || floor.floor_number} 
+            key={floor.id || floor.floorNumber} 
             floor={floor} 
             isSelected={isSelected}
             onCardSelect={() => onSelectFloor(floor)}

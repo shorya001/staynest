@@ -1,5 +1,5 @@
-import supabase from "../../services/supabase";
-import type { BuildingDetailsDb } from "./types/building.api.types";
+import supabase from "../../../services/supabase";
+import type { BuildingDetailsDb } from "../types/building.api.types";
 
 export async function getBuildings() {
   const { data, error } = await supabase
@@ -53,7 +53,6 @@ export async function deleteBuilding(id: string) {
   }
   return data;
 }
-
 
 export async function getBuildingDetails(buildingId: string): Promise<BuildingDetailsDb> {
   const { data, error } = await supabase

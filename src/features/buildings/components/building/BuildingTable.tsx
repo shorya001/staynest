@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useBuildingUI } from "../BuildingUiContext";
+import { useBuildingUI } from "../../BuildingUiContext";
 import ActionMenu from "./BuildingActionsMenu";
 import { MapPin, Layers, DoorOpen, Building2 } from "lucide-react"; // 🟢 Added Lucide Icons
 import { useNavigate } from "react-router-dom";

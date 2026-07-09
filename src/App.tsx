@@ -16,31 +16,22 @@ const Router = createBrowserRouter([
       {
         path: "/",
         element: <Dashboard />,
-        handle: { breadcrumb: "Home" },
       },
       {
         path: "/buildings",
-        handle: { breadcrumb: "Buildings" },
         children: [
           {
             index: true,
-            element: <Building />, // Example URL: /buildings
+            element: <Building />,
           },
           {
             path: ":buildingId/floor",
-            handle: {
-              breadcrumb: "Floors",
-            },
             children: [
               {
-                // Example URL: /buildings/123/floor
-                // params: { buildingId: "123" }, floorId: undefined
                 index: true,
                 element: <FloorRoomManagementScreen />,
               },
               {
-                // Example URL: /buildings/123/floor/456
-                // params: { buildingId: "123", floorId: "456" }
                 path: ":floorId",
                 element: <FloorRoomManagementScreen />,
               },
@@ -51,6 +42,8 @@ const Router = createBrowserRouter([
     ],
   },
 ]);
+
+
 
 const queryClient = new QueryClient({
   defaultOptions: {
