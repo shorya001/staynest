@@ -1,4 +1,4 @@
-import type { SidePanelEntity, SidePanelFloor, SidePanelMode, SidePanelRoom } from "./floor-room-panel.types";
+import type { SidePanelEntity, SidePanelFloor, SidePanelMode, SidePanelRoom } from "./floorRoomPanel.ui.types.ts";
 
 export interface FloorRoomSidePanelProps {
     entity: SidePanelEntity | null;
