@@ -62,8 +62,7 @@ export async function getBuildingDetails(buildingId: string): Promise<BuildingDe
       floors(
         *,
         rooms(
-          *,
-          beds(*)
+          *
         )
       )
     `)
@@ -71,7 +70,7 @@ export async function getBuildingDetails(buildingId: string): Promise<BuildingDe
     .single(); 
 
   if (error) {
-    console.error("Error fetching building details with beds:", error);
+    console.error("Error fetching building details", error);
     throw error;
   }
 

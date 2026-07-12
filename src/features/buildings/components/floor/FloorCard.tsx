@@ -5,8 +5,8 @@ import type { FloorUi } from "../../types/floor.ui.types";
 interface FloorCardProps {
   floor:FloorUi
   isSelected: boolean;
-  onEdit?: () => void;
-  onDelete?: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
   onCardSelect: () => void;
 }
 

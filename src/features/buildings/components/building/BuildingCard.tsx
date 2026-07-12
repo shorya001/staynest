@@ -3,20 +3,25 @@ import ActionMenu from "./BuildingActionsMenu";
 import { useBuildingUI } from "../../BuildingUiContext";
 import { useNavigate } from "react-router-dom";
 import { memo } from "react";
+import type { BuildingSummaryUi } from "../../types/building.ui.types";
 
-function BuildingCard({ building }) {
-  const { openViewMode, openEditMode ,openDeleteModal} = useBuildingUI();
+interface BuildingCardProps {
+  building: BuildingSummaryUi;
+}
+
+function BuildingCard({ building }: BuildingCardProps) {
+  const { openViewMode, openEditMode, openDeleteModal } = useBuildingUI();
   const navigate = useNavigate();
-  
+
   function handleAction(action: string) {
     switch (action) {
-      case 'view':
+      case "view":
         openViewMode(building);
-        break;  
-      case 'edit':
+        break;
+      case "edit":
         openEditMode(building);
         break;
-      case 'delete':
+      case "delete":
         openDeleteModal(building);
         break;
       default:
@@ -29,7 +34,7 @@ function BuildingCard({ building }) {
   }
 
   return (
-    <div 
+    <div
       onClick={() => handleNavigation()}
       className="group cursor-pointer rounded-2xl border-2 bg-card text-card-foreground overflow-hidden transition-all duration-200 hover:shadow-md border-border"
     >
@@ -64,7 +69,9 @@ function BuildingCard({ building }) {
               <Layers className="h-3.5 w-3.5" />
               <span>Floors</span>
             </div>
-            <p className="text-xl font-semibold text-foreground">{building.floor_count || "—"}</p>
+            <p className="text-xl font-semibold text-foreground">
+              {building.floorCount || "—"}
+            </p>
           </div>
 
           <div className="space-y-1">
@@ -72,7 +79,9 @@ function BuildingCard({ building }) {
               <DoorOpen className="h-3.5 w-3.5" />
               <span>Rooms</span>
             </div>
-            <p className="text-xl font-semibold text-foreground">{building.room_count || "—"}</p>
+            <p className="text-xl font-semibold text-foreground">
+              {building.roomCount || "—"}
+            </p>
           </div>
 
           <div className="space-y-1">
@@ -80,10 +89,14 @@ function BuildingCard({ building }) {
               <Users className="h-3.5 w-3.5" />
               <span>Occ.</span>
             </div>
-            <p className="text-lg font-semibold text-foreground">80%</p>
+            <p className="text-lg font-semibold text-foreground">
+              {building.totalCapacity > 0
+                ? `${Math.round((building.occupiedCount / building.totalCapacity) * 100)}%`
+                : "—"}
+            </p>
           </div>
+          
         </div>
-
       </div>
     </div>
   );

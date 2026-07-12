@@ -1,26 +1,27 @@
 import React, { createContext, useContext, useMemo, useState } from "react";
+import type { BuildingSummaryUi } from "./types/building.ui.types";
 
 type LayoutType = "card" | "list";
 
 interface BuildingUIContextType {
   isOpen: boolean;
   isEdit: boolean;
-  selectedBuilding: any | null;
+  selectedBuilding: BuildingSummaryUi | null;
   layout: LayoutType;
   
   // 🟢 Delete States
   isDeleteOpen: boolean;
-  targetedBuilding: any | null;
+  targetedBuilding: BuildingSummaryUi | null;
   
-  openViewMode: (building: any) => void;
-  openEditMode: (building: any) => void;
+  openViewMode: (building: BuildingSummaryUi) => void;
+  openEditMode: (building: BuildingSummaryUi) => void;
   openCreateMode: () => void;
   closePanel: () => void;
   setIsEdit: React.Dispatch<React.SetStateAction<boolean>>;
   changeLayout: (value: LayoutType) => void;
   
   // 🟢 Delete Handlers
-  openDeleteModal: (building: any) => void;
+  openDeleteModal: (building: BuildingSummaryUi) => void;
   closeDeleteModal: () => void;
 }
 

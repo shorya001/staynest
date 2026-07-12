@@ -10,25 +10,19 @@ import { useBuildingUI } from "../../BuildingUiContext";
 import ActionMenu from "./BuildingActionsMenu";
 import { MapPin, Layers, DoorOpen, Building2 } from "lucide-react"; // 🟢 Added Lucide Icons
 import { useNavigate } from "react-router-dom";
+import type { BuildingSummaryUi } from "../../types/building.ui.types";
 
-interface Building {
-  id: string;
-  name: string;
-  city: string;
-  state: string;
-  floor_count: string;
-  room_count: string;
-}
 
 interface BuildingTableProps {
-  buildings: Building[] | null;
+  buildings: BuildingSummaryUi[] | null;
 }
+
 
 export default function BuildingTable({ buildings }: BuildingTableProps) {
   const { openViewMode, openEditMode, openDeleteModal } = useBuildingUI();
   const navigate = useNavigate();
 
-  function handleAction(action: string, building: Building) {
+  function handleAction(action: string, building: BuildingSummaryUi) {
     switch (action) {
       case "view":
         openViewMode(building);
@@ -44,7 +38,7 @@ export default function BuildingTable({ buildings }: BuildingTableProps) {
     }
   }
 
-  function handleNavigation(building) {
+  function handleNavigation(building:BuildingSummaryUi) {
     navigate(`/buildings/${building.id}/floor`);
   }
 
@@ -110,7 +104,7 @@ export default function BuildingTable({ buildings }: BuildingTableProps) {
               <TableCell className="py-3.5 text-center text-sm font-semibold text-foreground">
                 <div className="flex items-center justify-center gap-1.5">
                   <Layers className="h-3.5 w-3.5 text-muted-foreground/50" />
-                  <span>{building.floor_count || "0"}</span>
+                  <span>{building.floorCount || "0"}</span>
                 </div>
               </TableCell>
 
@@ -118,7 +112,7 @@ export default function BuildingTable({ buildings }: BuildingTableProps) {
               <TableCell className="py-3.5 text-center text-sm font-semibold text-foreground">
                 <div className="flex items-center justify-center gap-1.5">
                   <DoorOpen className="h-3.5 w-3.5 text-muted-foreground/50" />
-                  <span>{building.room_count || "0"}</span>
+                  <span>{building.roomCount || "0"}</span>
                 </div>
               </TableCell>
 

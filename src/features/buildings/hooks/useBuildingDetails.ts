@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getBuildingDetails } from "@/features/buildings/api/BuildingApi";
 import type { BuildingDetailsDb } from "../types/building.api.types";
-import type { FloorUi } from "../modules/floor/types/floor.types";
+import type { FloorUi } from "../types/floor.ui.types";
 
 export interface BuildingDetailsUi extends Omit<BuildingDetailsDb, "floors"> {
   floors: FloorUi[];
@@ -20,14 +20,8 @@ const transformDbToUi = (dbData: BuildingDetailsDb): BuildingDetailsUi => {
     created_at: dbData.created_at,
     updated_at: dbData.updated_at,
     floors: (dbData.floors || []).map((floor) => {
+      // ⚡ Map rooms directly — no beds nesting anymore
       const mappedRooms = (floor.rooms || []).map((room) => {
-        const mappedBeds = (room.beds || []).map((bed) => ({
-          id: bed.id,
-          roomId: bed.room_id,
-          bedCode: bed.bed_code,
-          status: bed.bed_status,
-        }));
-
         return {
           id: room.id,
           floorId: room.floor_id,
@@ -36,8 +30,10 @@ const transformDbToUi = (dbData: BuildingDetailsDb): BuildingDetailsUi => {
           roomType: room.room_type,
           monthlyRent: room.monthly_rent,
           status: room.status,
-          capacity: mappedBeds.length,
-          beds: mappedBeds,
+          // ✅ Matches the actual DB column: rooms.capacity
+          capacity: room.capacity || 0,
+          // ✅ How many tenants are currently assigned (from room_assignments)
+          occupiedCount: room.occupied_count || 0,
         };
       });
 

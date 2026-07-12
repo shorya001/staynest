@@ -7,21 +7,27 @@ interface FloorManagementProps {
   floors: FloorUi[];
   selectedFloor: FloorUi | null;
   onSelectFloor: (floor: FloorUi) => void;
+  onAddFloor: () => void;
+  onEditFloor: (id: string) => void;
 }
 
-function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManagementProps) {
+function FloorManagement({ 
+  floors, 
+  selectedFloor, 
+  onSelectFloor,
+  onAddFloor,
+  onEditFloor
+}: FloorManagementProps) {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("floor-asc");
 
-
+  // Search Query Match (Checks Floor Name)
   const filteredFloors = floors.filter((floor) => {
-    // Search Query Match (Checks Floor Name)
     const matchesSearch = floor.floorName
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
 
- 
     const matchesStatus = 
       statusFilter === "all" || 
       String((floor as any).status).toLowerCase() === statusFilter.toLowerCase();
@@ -29,7 +35,7 @@ function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManageme
     return matchesSearch && matchesStatus;
   });
 
-
+  // Sort Logic
   const sortedFloors = [...filteredFloors].sort((a, b) => {
     if (sortBy === "floor-asc") {
       return Number(a.floorNumber) - Number(b.floorNumber);
@@ -46,7 +52,6 @@ function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManageme
     return 0;
   });
 
- 
   const totalFloors = floors.length;
   const totalRoomsCombined = floors.reduce((sum, floor) => sum + (floor.roomCount || 0), 0);
 
@@ -61,9 +66,9 @@ function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManageme
         onSearchChange={setSearchQuery}
         floorStatusFilter={statusFilter}                
         onFloorStatusFilterChange={setStatusFilter} 
-        sortBy={sortBy}                                  
-        onSortByChange={setSortBy}                 
-        onAddFloorClick={() => console.log("Add Floor")} 
+        sortBy={sortBy}                                                   
+        onSortByChange={setSortBy}                  
+        onAddFloorClick={onAddFloor}
       />
 
       <div className="flex-1 min-h-0 w-full overflow-y-auto pr-1 custom-scrollbar mt-3">
@@ -71,6 +76,7 @@ function FloorManagement({ floors, selectedFloor, onSelectFloor }: FloorManageme
           floors={sortedFloors}
           selectedFloor={selectedFloor} 
           onSelectFloor={onSelectFloor} 
+          onEditFloor={onEditFloor} 
         />
       </div>
 

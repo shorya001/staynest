@@ -15,15 +15,8 @@ const buildingSchema = z.object({
 type BuildingFormValues = z.infer<typeof buildingSchema>;
 
 interface BuildingFormProps {
-  building?: {
-    name?: string;
-    code?: string;
-    address?: string;
-    city?: string;
-    state?: string;
-    pincode?: string;
-  } | null;
-  disabled: boolean; 
+  building?: Partial<BuildingFormValues> | null;
+  disabled: boolean;
   onSubmit: (data: BuildingFormValues) => void;
 }
 
