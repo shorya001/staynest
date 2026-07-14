@@ -7,112 +7,110 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================
-   LIGHT THEME 
+   LIGHT THEME (converted from oklch)
 ========================= */
 :root {
   --radius: 0.75rem;
-  
-  --background: rgb(254, 251, 248);
-  --foreground: rgb(34, 24, 18);
+
+  --background: rgb(254, 250, 243);
+  --foreground: rgb(39, 22, 16);
 
   --card: rgb(255, 255, 255);
-  --card-foreground: rgb(34, 24, 18);
+  --card-foreground: rgb(39, 22, 16);
   --popover: rgb(255, 255, 255);
-  --popover-foreground: rgb(34, 24, 18);
+  --popover-foreground: rgb(39, 22, 16);
 
-  --primary: rgb(198, 78, 49);
-  --primary-foreground: rgb(254, 251, 248);
-  --primary-hover: rgb(215, 95, 65); 
+  --primary: rgb(202, 75, 32);
+  --primary-foreground: rgb(255, 252, 246);
 
-  --secondary: rgb(248, 236, 224);
-  --secondary-foreground: rgb(53, 37, 27);
+  --secondary: rgb(248, 237, 225);
+  --secondary-foreground: rgb(67, 37, 26);
 
-  --muted: rgb(246, 241, 235);
-  --muted-foreground: rgb(114, 102, 94);
+  --muted: rgb(245, 237, 228);
+  --muted-foreground: rgb(114, 95, 84);
 
-  --accent: rgb(251, 227, 205);
-  --accent-foreground: rgb(62, 32, 21);
+  --accent: rgb(253, 226, 206);
+  --accent-foreground: rgb(71, 34, 21);
 
-  --destructive: rgb(223, 34, 37);
-  --destructive-foreground: rgb(254, 251, 248);
+  --destructive: rgb(230, 43, 52);
+  --destructive-foreground: rgb(252, 252, 252);
 
-  --success: rgb(58, 168, 91);
-  --success-foreground: rgb(254, 251, 248);
-  --warning: rgb(239, 168, 49);
-  --warning-foreground: rgb(34, 24, 18);
+  --success: rgb(52, 157, 98);
+  --success-foreground: rgb(252, 252, 252);
+  --warning: rgb(228, 158, 34);
+  --warning-foreground: rgb(52, 26, 9);
 
-  --border: rgb(231, 224, 217);
-  --input: rgb(231, 224, 217);
-  --ring: rgb(198, 78, 49);
+  --border: rgb(229, 220, 212);
+  --input: rgb(229, 220, 212);
+  --ring: rgb(202, 75, 32);
 
-  --sidebar: rgb(253, 249, 244);
-  --sidebar-foreground: rgb(49, 38, 32);
-  
-  /* Charts and Sidebar items added by shadcn */
-  --chart-1: rgb(198, 78, 49);
-  --chart-2: rgb(215, 95, 65);
-  --chart-3: rgb(114, 102, 94);
-  --chart-4: rgb(239, 168, 49);
-  --chart-5: rgb(58, 168, 91);
-  --sidebar-primary: rgb(198, 78, 49);
-  --sidebar-primary-foreground: rgb(254, 251, 248);
-  --sidebar-accent: rgb(251, 227, 205);
-  --sidebar-accent-foreground: rgb(62, 32, 21);
-  --sidebar-border: rgb(231, 224, 217);
-  --sidebar-ring: rgb(198, 78, 49);
+  --sidebar: rgb(251, 244, 234);
+  --sidebar-foreground: rgb(63, 39, 29);
+
+  --chart-1: rgb(202, 75, 32);
+  --chart-2: rgb(228, 158, 34);
+  --chart-3: rgb(114, 95, 84);
+  --chart-4: rgb(52, 157, 98);
+  --chart-5: rgb(230, 43, 52);
+  --sidebar-primary: rgb(202, 75, 32);
+  --sidebar-primary-foreground: rgb(255, 252, 246);
+  --sidebar-accent: rgb(243, 229, 215);
+  --sidebar-accent-foreground: rgb(71, 34, 21);
+  --sidebar-border: rgb(229, 220, 212);
+  --sidebar-ring: rgb(202, 75, 32);
 }
 
 /* =========================
-   DARK THEME 
+   DARK THEME (converted from oklch)
 ========================= */
 .dark {
-  --background: rgb(21, 14, 10);
-  --foreground: rgb(243, 241, 238);
+  --background: rgb(23, 16, 12);
+  --foreground: rgb(248, 245, 238);
 
-  --card: rgb(34, 24, 19);
-  --card-foreground: rgb(243, 241, 238);
-  --popover: rgb(34, 24, 19);
-  --popover-foreground: rgb(243, 241, 238);
+  --card: rgb(34, 24, 18);
+  --card-foreground: rgb(248, 245, 238);
+  --popover: rgb(34, 24, 18);
+  --popover-foreground: rgb(248, 245, 238);
 
-  --primary: rgb(238, 133, 69);
-  --primary-foreground: rgb(25, 15, 10);
-  --primary-hover: rgb(245, 155, 100);
+  --primary: rgb(226, 98, 57);
+  --primary-foreground: rgb(18, 8, 5);
 
   --secondary: rgb(49, 38, 32);
-  --secondary-foreground: rgb(243, 241, 238);
+  --secondary-foreground: rgb(248, 245, 238);
 
-  --muted: rgb(43, 34, 28);
+  --muted: rgb(44, 33, 27);
   --muted-foreground: rgb(168, 156, 146);
 
-  --accent: rgb(68, 45, 32);
-  --accent-foreground: rgb(243, 241, 238);
+  --accent: rgb(68, 44, 34);
+  --accent-foreground: rgb(248, 245, 238);
 
-  --destructive: rgb(241, 78, 70);
-  --destructive-foreground: rgb(254, 251, 248);
+  --destructive: rgb(241, 77, 76);
+  --destructive-foreground: rgb(252, 252, 252);
 
-  --success: rgb(76, 184, 106);
-  --success-foreground: rgb(25, 15, 10);
+  --success: rgb(63, 166, 107);
+  --success-foreground: rgb(18, 8, 5);
   --warning: rgb(239, 168, 49);
-  --warning-foreground: rgb(25, 15, 10);
+  --warning-foreground: rgb(39, 14, 1);
 
+  /* these two were semi-transparent white overlays in the original — kept as rgba, not solid */
   --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: rgb(238, 133, 69);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: rgb(226, 98, 57);
 
-  --sidebar: rgb(29, 20, 15);
-  --sidebar-foreground: rgb(243, 241, 238);
-  
-  --chart-1: rgb(238, 133, 69);
-  --chart-2: rgb(245, 155, 100);
+  --sidebar: rgb(30, 19, 14);
+  --sidebar-foreground: rgb(242, 238, 231);
+
+  --chart-1: rgb(226, 98, 57);
+  --chart-2: rgb(239, 168, 49);
   --chart-3: rgb(168, 156, 146);
-  --chart-4: rgb(239, 168, 49);
-  --chart-5: rgb(76, 184, 106);
-  --sidebar-primary: rgb(238, 133, 69);
-  --sidebar-primary-foreground: rgb(25, 15, 10);
-  --sidebar-accent: rgb(68, 45, 32);
-  --sidebar-accent-foreground: rgb(243, 241, 238);
+  --chart-4: rgb(63, 166, 107);
+  --chart-5: rgb(241, 77, 76);
+  --sidebar-primary: rgb(226, 98, 57);
+  --sidebar-primary-foreground: rgb(18, 8, 5);
+  --sidebar-accent: rgb(53, 37, 27);
+  --sidebar-accent-foreground: rgb(248, 245, 238);
   --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: rgb(238, 133, 69);
+  --sidebar-ring: rgb(226, 98, 57);
 }
 
 /* =========================

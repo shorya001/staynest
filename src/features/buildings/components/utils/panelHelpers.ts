@@ -18,18 +18,38 @@ export function resolvePanelData(
 
   // 1. 🏢 FLOOR ENTITY WORKFLOWS
   if (entity === "FLOOR") {
+
+    // 🟩 CASE A: Creating a new floor (selectedId is the PARENT BUILDING ID)
+    if (mode === "CREATE") {
+      return {
+        id: "",
+        buildingId: buildingInfo.id,
+        floorName: "",
+        floorNumber: 0,
+        status: "active",
+        roomCount: 0,
+        totalCapacity: 0,     
+        occupiedCount: 0,     
+        occupancyPercent: 0,  
+        rooms: [],
+        buildingName: buildingInfo.name,
+      };
+    }
+
+    // 🟨 CASE B: Editing/Viewing a floor (selectedId is the actual FLOOR ID)
     const rawFloor = floors.find((f) => String(f.id) === String(selectedId));
     if (!rawFloor) return null;
 
     return {
       ...rawFloor,
+      buildingId: buildingInfo.id,
       buildingName: buildingInfo.name
     };
   }
 
-  // 2. 🚪 ROOM ENTITY WORKFLOWS
+  // 2. ROOM ENTITY WORKFLOWS
   if (entity === "ROOM") {
-    // 🟩 CASE A: Creating a new room (selectedId is the PARENT FLOOR ID)
+    //  CASE A: Creating a new room (selectedId is the PARENT FLOOR ID)
     if (mode === "CREATE") {
       const parentFloor = floors.find((f) => String(f.id) === String(selectedId));
       if (!parentFloor) return null;
@@ -43,25 +63,24 @@ export function resolvePanelData(
         monthlyRent: 0,
         status: "active",
         capacity: 0,
-        beds: [],
+        occupiedCount: 0,   
+        occupants: [],      
         floorName: parentFloor.floorName,
-        buildingId:buildingInfo.id,
+        buildingId: buildingInfo.id,
         buildingName: buildingInfo.name
       };
     }
 
     // 🟨 CASE B: Editing/Viewing a room (selectedId is the actual ROOM ID)
     if (mode === "EDIT" || mode === "VIEW") {
-      // Loop through all floors to find the floor that contains this Room ID
       for (const floor of floors) {
         const rawRoom = floor.rooms?.find((r) => String(r.id) === String(selectedId));
         
-        // ✨ FIXED: Correctly matching against the room's own cached object data
         if (rawRoom) {
           return {
             ...rawRoom,
             floorName: floor.floorName,
-            buildingId:buildingInfo.id,
+            buildingId: buildingInfo.id,
             buildingName: buildingInfo.name
           };
         }

@@ -76,7 +76,9 @@ function FloorRoomManagementScreen() {
 
   return (
     <div className="flex flex-col w-full h-auto bg-background">
-      <div className="flex flex-col gap-1.5 pt-2 px-2 pb-4 border-b border-border shrink-0">
+     <div className={`flex flex-col gap-1.5 pt-2 px-2 pb-4 border-b border-border shrink-0 ${
+        isMobile && floorId ? "hidden" : "block"
+      }`}>
         <Button
           variant="link"
           size="sm"
@@ -100,7 +102,7 @@ function FloorRoomManagementScreen() {
       <div className="flex flex-col md:flex-row w-full h-auto mt-4 gap-4">
         {/* LEFT PANEL: Floor Management */}
         <div
-          className={`w-full md:w-[35%] lg:w-[30%] min-w-[320px] h-auto flex flex-col bg-background md:border-r md:border-border ${
+          className={`w-full md:w-[35%] lg:w-[30%] min-w-[320px] h-auto flex flex-col bg-card/30 md:border-r md:border-border ${
             isMobile && floorId ? "hidden" : "block"
           }`}
         >
@@ -114,17 +116,15 @@ function FloorRoomManagementScreen() {
         </div>
 
         {/* RIGHT PANEL: Room Management */}
-        <div
-          className={`w-full md:w-[65%] lg:w-[70%] h-auto flex flex-col bg-background ${
-            floorId ? "block" : "hidden md:block"
-          }`}
-        >
+        <div className={`w-full md:w-[65%] lg:w-[70%] h-auto flex flex-col bg-background ${
+          floorId ? "block" : "hidden md:block"
+        }`}>
           {isMobile && floorId && (
             <Button
               variant="outline"
               size="sm"
               onClick={() => navigate(`/buildings/${buildingId}/floor`)}
-              className="w-fit mb-4 gap-1.5 text-xs font-medium"
+              className="w-fit mx-3 mt-3 mb-1 gap-1.5 text-xs font-medium"
             >
               <ArrowLeft className="size-3.5" />
               <span>Back to Floors</span>
@@ -137,9 +137,8 @@ function FloorRoomManagementScreen() {
       <FloorRoomSidePanel
         entity={panelEntity}
         mode={panelMode}
-        data={activePanelData} // Receives the SidePanelFloor object instantly from our helper
+        data={activePanelData}
         onClose={handleClosePanel}
-        onModeChange={(newMode) => setPanelMode(newMode)}
       />
     </div>
   );

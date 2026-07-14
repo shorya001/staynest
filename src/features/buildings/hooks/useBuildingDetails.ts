@@ -20,22 +20,32 @@ const transformDbToUi = (dbData: BuildingDetailsDb): BuildingDetailsUi => {
     created_at: dbData.created_at,
     updated_at: dbData.updated_at,
     floors: (dbData.floors || []).map((floor) => {
-      // ⚡ Map rooms directly — no beds nesting anymore
       const mappedRooms = (floor.rooms || []).map((room) => {
+        const activeAssignments = (room.room_assignments || []).filter(
+          (a) => a.status === "active"
+        );
+
         return {
           id: room.id,
           floorId: room.floor_id,
           roomName: `Room ${room.room_number}`,
           roomNumber: room.room_number,
           roomType: room.room_type,
-          monthlyRent: room.monthly_rent,
+          monthlyRent: room.rent_per_seat,
           status: room.status,
-          // ✅ Matches the actual DB column: rooms.capacity
           capacity: room.capacity || 0,
-          // ✅ How many tenants are currently assigned (from room_assignments)
-          occupiedCount: room.occupied_count || 0,
+          occupiedCount: activeAssignments.length,
+          occupants: activeAssignments.map((a) => ({
+            assignmentId: a.id,
+            tenantId: a.tenant?.id || "",
+            name: a.tenant?.full_name || "Unknown",
+            moveInDate: a.move_in_date,
+          })),
         };
       });
+
+      const totalCapacity = mappedRooms.reduce((sum, r) => sum + r.capacity, 0);
+      const occupiedCount = mappedRooms.reduce((sum, r) => sum + r.occupiedCount, 0);
 
       return {
         id: floor.id,
@@ -44,6 +54,11 @@ const transformDbToUi = (dbData: BuildingDetailsDb): BuildingDetailsUi => {
         floorNumber: floor.floor_number,
         status: floor.status,
         roomCount: mappedRooms.length,
+        totalCapacity,
+        occupiedCount,
+        occupancyPercent: totalCapacity > 0
+          ? Math.round((occupiedCount / totalCapacity) * 100)
+          : 0,
         rooms: mappedRooms,
       };
     }),

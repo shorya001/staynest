@@ -57,9 +57,9 @@ function BuildingsDetailsScreen() {
       if (sortBy === "name-desc")
         return (b.name || "").localeCompare(a.name || "");
       if (sortBy === "rooms-desc")
-        return (b.room_count || 0) - (a.room_count || 0);
+        return (b.roomCount || 0) - (a.roomCount || 0);
       if (sortBy === "floors-desc")
-        return (b.floor_count || 0) - (a.floor_count || 0);
+        return (b.floorCount || 0) - (a.floorCount || 0);
       return 0;
     });
   }

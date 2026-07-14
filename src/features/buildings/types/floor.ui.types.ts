@@ -7,6 +7,9 @@ export interface FloorUi {
   floorNumber: number;
   status: "active" | "inactive";
   roomCount: number;
+  totalCapacity: number;
+  occupiedCount: number;
+  occupancyPercent: number;
   rooms: RoomUi[];
 }
 

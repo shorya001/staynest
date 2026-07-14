@@ -62,12 +62,19 @@ export async function getBuildingDetails(buildingId: string): Promise<BuildingDe
       floors(
         *,
         rooms(
-          *
+          *,
+          room_assignments(
+            id,
+            status,
+            move_in_date,
+            move_out_date,
+            tenant:tenants ( id, full_name, phone )
+          )
         )
       )
     `)
     .eq("id", buildingId)
-    .single(); 
+    .single();
 
   if (error) {
     console.error("Error fetching building details", error);

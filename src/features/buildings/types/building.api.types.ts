@@ -17,7 +17,7 @@ export interface RoomAssignmentDb {
   move_out_date: string | null;
   created_at?: string;
   updated_at?: string;
-  tenant?: TenantDb;
+  tenant?: TenantSummaryDb; 
 }
 
 export interface RoomDb {
@@ -25,19 +25,12 @@ export interface RoomDb {
   floor_id: string;
   room_number: string;
   room_type: "single" | "double" | "triple" | "four" | "custom";
-  monthly_rent: number;
+  rent_per_seat: number;
   status: "active" | "inactive";
   created_at?: string;
   updated_at?: string;
-
-  // ✅ Matches rooms.capacity column (max tenants this room can hold)
   capacity: number;
-
-  // ✅ Derived count of currently active room_assignments for this room
-  //    (populated by your API query/view, not a stored DB column)
   occupied_count?: number;
-
-  // ✅ Optional: full list of active assignments, if your API returns them nested
   room_assignments?: RoomAssignmentDb[];
 }
 
@@ -81,4 +74,10 @@ export interface BuildingSummaryDb {
   total_capacity: number;
   occupied_count: number;
   vacant_count: number;
+}
+
+export interface TenantSummaryDb {
+  id: string;
+  full_name: string;
+  phone: string | null;
 }
