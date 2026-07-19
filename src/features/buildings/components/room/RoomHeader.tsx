@@ -4,6 +4,8 @@ import RoomStatsCards from "./RoomStatsCards";
 import RoomSortFilters from "./RoomSortFilters";
 import type { LayoutOption, LayoutType } from "@/types/common.ui.types";
 import type { RoomSortBy, RoomStatusFilter } from "../../types/room.ui.types";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 
 interface RoomHeaderProps {
   selectedFloor: FloorUi;
@@ -17,6 +19,7 @@ interface RoomHeaderProps {
   onStatusFilterChange: (val: RoomStatusFilter) => void;
   onSortByChange: (val: RoomSortBy) => void;
   onLayoutChange: (val: LayoutType) => void;
+  onAddRoom:() =>void;
 }
 
 function RoomHeader({
@@ -30,6 +33,7 @@ function RoomHeader({
   onStatusFilterChange,
   onSortByChange,
   onLayoutChange,
+  onAddRoom
 }: RoomHeaderProps) {
   return (
     <div className="flex flex-col gap-4 p-3 border-b border-border pb-4 w-full">
@@ -44,6 +48,18 @@ function RoomHeader({
             {selectedFloor.occupiedCount}/{selectedFloor.totalCapacity} tenants
           </p>
         </div>
+
+        
+        <Button
+          onClick={onAddRoom}
+          variant="default"
+          size="default"
+          className="px-3"
+        >
+          <Plus className="h-4 w-4 mr-1" />
+          <span>Add</span>
+        </Button>
+
       </div>
 
       <RoomStatsCards selectedFloor={selectedFloor} />

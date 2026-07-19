@@ -6,29 +6,30 @@ import RoomForm from "./components/room/RoomForm.tsx";
 import { Building2 } from "lucide-react";
 import useCreateFloor from "./hooks/useCreateFloor.ts";
 import type { FloorFormValues } from "./types/floor.ui.types.ts";
-import type {SidePanelEntity,SidePanelFloor,SidePanelMode,SidePanelRoom} from "./floorRoomPanel.ui.types.ts";
+import type { SidePanelEntity, SidePanelFloor, SidePanelMode, SidePanelRoom } from "./floorRoomPanel.ui.types.ts";
+import useUpdateFloor from "./hooks/useUpdateFloor.ts";
+import type { RoomFormValues } from "./types/room.ui.types.ts";
+import useCreateRoom from "./hooks/useCreateRoom.ts";
+import useUpdateRoom from "./hooks/useUpdateRoom.ts";
 
 export interface FloorRoomSidePanelProps {
   entity: SidePanelEntity | null;
-  mode: SidePanelMode | null; // "CREATE" or "EDIT"
+  mode: SidePanelMode | null;
   data: SidePanelFloor | SidePanelRoom | null;
   onClose: () => void;
 }
 
-function FloorRoomSidePanel({
-  entity,
-  mode,
-  data,
-  onClose,
-}: FloorRoomSidePanelProps) {
+function FloorRoomSidePanel({ entity, mode, data, onClose }: FloorRoomSidePanelProps) {
   const isPanelOpen = entity !== null && mode !== null;
 
-  // Cache states to keep text steady during close slide animations
-  const [displayEntity, setDisplayEntity] = useState<SidePanelEntity | null>(
-    entity,
-  );
+  const [displayEntity, setDisplayEntity] = useState<SidePanelEntity | null>(entity);
   const [displayMode, setDisplayMode] = useState<SidePanelMode | null>(mode);
-  const { createFloor, isPending: isCreating } = useCreateFloor();
+
+  const { createFloor, isPending: isCreatingFloor } = useCreateFloor();
+  const { editFloor, isPending: isEditingFloor } = useUpdateFloor();
+  const { createRoom, isPending: isCreatingRoom } = useCreateRoom();
+  const { editRoom, isPending: isEditingRoom } = useUpdateRoom();
+
   useEffect(() => {
     if (entity && mode) {
       setDisplayEntity(entity);
@@ -39,17 +40,30 @@ function FloorRoomSidePanel({
   const buildingName = (data as any)?.buildingName || "Property Workspace";
   const isCreateMode = displayMode === "CREATE";
 
-  function handleCreateFloor(floorFormValue: FloorFormValues) {
-    
+  function handleFloorSubmit(formValues: FloorFormValues) {
     const buildingId = (data as SidePanelFloor)?.buildingId;
-    createFloor(
-      { ...floorFormValue, buildingId },
-      {
-        onSuccess: () => {
-          onClose();
-        },
-      },
-    );
+    if (!buildingId) return;
+
+    if (isCreateMode) {
+      createFloor({ ...formValues, buildingId }, { onSuccess: onClose });
+    } else {
+      const floorId = (data as SidePanelFloor)?.id;
+      if (!floorId) return;
+      editFloor({ ...formValues, floorId, buildingId }, { onSuccess: onClose });
+    }
+  }
+ 
+  function handleRoomSubmit(formValues: RoomFormValues) {
+    const floorId = (data as SidePanelRoom)?.floorId;
+    if (!floorId) return;
+  
+    if (isCreateMode) {
+      createRoom({ ...formValues, floorId }, { onSuccess: onClose });
+    } else {
+      const roomId = (data as SidePanelRoom)?.id;
+      if (!roomId) return;
+      editRoom({ ...formValues, roomId }, { onSuccess: onClose });
+    }
   }
 
   const entityLabels: Record<SidePanelEntity, string> = {
@@ -58,17 +72,14 @@ function FloorRoomSidePanel({
   };
 
   const currentLabel = displayEntity ? entityLabels[displayEntity] : "";
-  const isDisabled = isCreating;
+  const isDisabled = isCreatingFloor || isEditingFloor || isCreatingRoom || isEditingRoom;
 
   return (
     <SidePanel open={isPanelOpen} onOpenChange={onClose}>
       <SidePanel.Content>
-        {/* HEADER */}
         <SidePanel.Header>
           <SidePanel.Title>
-            {isCreateMode
-              ? `Add New ${currentLabel}`
-              : `Edit ${currentLabel} Details`}
+            {isCreateMode ? `Add New ${currentLabel}` : `Edit ${currentLabel} Details`}
           </SidePanel.Title>
           <SidePanel.Description>
             {isCreateMode
@@ -77,7 +88,6 @@ function FloorRoomSidePanel({
           </SidePanel.Description>
         </SidePanel.Header>
 
-        {/* BODY */}
         <SidePanel.Body>
           {buildingName && (
             <div className="rounded-xl border border-border bg-muted/40 p-4 shadow-sm mb-4">
@@ -89,21 +99,18 @@ function FloorRoomSidePanel({
                   <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block">
                     Property Scope
                   </span>
-                  <span className="text-sm font-semibold truncate block mt-0.5">
-                    {buildingName}
-                  </span>
+                  <span className="text-sm font-semibold truncate block mt-0.5">{buildingName}</span>
                 </div>
               </div>
             </div>
           )}
 
-          {/* ⚡ DYNAMIC CONDITIONAL INJECTIONS */}
           {entity === "FLOOR" && (
             <FloorForm
               key={(data as SidePanelFloor)?.id || "create-floor"}
               floor={data as SidePanelFloor}
               isDisabled={isDisabled}
-              onSubmit={handleCreateFloor}
+              onSubmit={handleFloorSubmit}
             />
           )}
 
@@ -111,29 +118,23 @@ function FloorRoomSidePanel({
             <RoomForm
               key={(data as SidePanelRoom)?.id || "create-room"}
               room={data as SidePanelRoom}
-              mode={mode!}
-              onClose={onClose}
+              isDisabled={isDisabled}
+              onSubmit={handleRoomSubmit}
             />
           )}
         </SidePanel.Body>
 
-        {/* ACTIONS FOOTER */}
         <SidePanel.Footer className="flex flex-row gap-2 border-t pt-4 w-full">
-          <Button
-            type="button"
-            variant="outline"
-            className="w-1/2 h-10 sm:h-9 text-xs font-semibold"
-            onClick={onClose}
-          >
+          <Button type="button" variant="outline" className="w-1/2 h-10 sm:h-9 text-xs font-semibold" onClick={onClose}>
             Cancel
           </Button>
-
           <Button
             type="submit"
             form="layout-panel-form"
+            disabled={isDisabled}
             className="w-1/2 h-10 sm:h-9 text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white"
           >
-            {isCreateMode ? `Create ${currentLabel}` : "Save Changes"}
+            {isDisabled ? "Saving..." : isCreateMode ? `Create ${currentLabel}` : "Save Changes"}
           </Button>
         </SidePanel.Footer>
       </SidePanel.Content>

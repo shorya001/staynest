@@ -1,3 +1,5 @@
+import type { RoomType } from "../constants/room.constants";
+
 export interface TenantDb {
   id: string;
   full_name: string;
@@ -24,7 +26,7 @@ export interface RoomDb {
   id: string;
   floor_id: string;
   room_number: string;
-  room_type: "single" | "double" | "triple" | "four" | "custom";
+  room_type:RoomType;
   rent_per_seat: number;
   status: "active" | "inactive";
   created_at?: string;

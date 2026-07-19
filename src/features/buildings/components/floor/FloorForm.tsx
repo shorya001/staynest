@@ -1,9 +1,8 @@
-import { useForm, type Resolver } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import FormInput from '@/components/shared/FormInput';
-import type {FloorFormValues } from '../../types/floor.ui.types.ts'; 
-import type { SidePanelFloor } from '../../floorRoomPanel.ui.types.ts.ts';
+import type { SidePanelFloor } from '../../floorRoomPanel.ui.types.ts';
 
 const floorSchema = z.object({
   floorName: z
@@ -16,16 +15,23 @@ const floorSchema = z.object({
     .max(150, { message: 'Floor height cannot exceed level 150' }),
 });
 
+// Input = before coercion (what the form fields hold), Output = after (what onSubmit receives)
+type FloorFormInput = z.input<typeof floorSchema>;
+type FloorFormValues = z.output<typeof floorSchema>;
+
 interface FloorFormProps {
   floor: SidePanelFloor | null;
   isDisabled: boolean;
-  onSubmit: (data: FloorFormValues) => void; // ⚡ Uplifted submission function prop
+  onSubmit: (data: FloorFormValues) => void;
 }
 
 export default function FloorForm({ floor, isDisabled, onSubmit }: FloorFormProps) {
-
-  const { register, handleSubmit, formState: { errors } } = useForm<FloorFormValues>({
-    resolver: zodResolver(floorSchema) as Resolver<FloorFormValues>,
+  const { register, handleSubmit, formState: { errors } } = useForm<
+    FloorFormInput,
+    any,
+    FloorFormValues
+  >({
+    resolver: zodResolver(floorSchema), // ✅ no cast needed
     defaultValues: {
       floorName: floor?.floorName || '',
       floorNumber: floor?.floorNumber ?? 0,
@@ -33,11 +39,7 @@ export default function FloorForm({ floor, isDisabled, onSubmit }: FloorFormProp
   });
 
   return (
-    <form
-      id="layout-panel-form"
-      onSubmit={handleSubmit(onSubmit)}
-      className='space-y-5 py-2'
-    >
+    <form id="layout-panel-form" onSubmit={handleSubmit(onSubmit)} className='space-y-5 py-2'>
       <FormInput
         name='floorName'
         register={register}
@@ -46,7 +48,6 @@ export default function FloorForm({ floor, isDisabled, onSubmit }: FloorFormProp
         placeholder='e.g., Ground Floor'
         error={errors.floorName?.message}
       />
-
       <FormInput
         name='floorNumber'
         type='number'
