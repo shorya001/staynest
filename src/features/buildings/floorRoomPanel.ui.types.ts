@@ -6,7 +6,6 @@ export type SidePanelEntity = "FLOOR" | "ROOM";
 export type SidePanelMode = "CREATE" | "EDIT" | "VIEW";
 
 export interface SidePanelRoom extends RoomUi {
-  floorId: string;
   floorName: string;
   buildingId: string;
   buildingName: string;

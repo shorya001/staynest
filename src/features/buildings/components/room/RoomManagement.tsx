@@ -1,16 +1,21 @@
 import { useState } from "react";
-import type { FloorUi } from "../../types/floor.ui.types";
 import RoomHeader from "./RoomHeader";
+import RoomView from "./RoomView";
+
+import type { RoomSortBy, RoomStatusFilter, RoomUi } from "../../types/room.ui.types";
+import type { FloorUi } from "../../types/floor.ui.types";
 import type { LayoutType } from "@/types/common.ui.types";
 import { DEFAULT_LAYOUT_OPTIONS } from "@/constants/ui.constants";
-import RoomList from "./RoomCardList";
-import type { RoomSortBy, RoomStatusFilter } from "../../types/room.ui.types";
 
 interface RoomManagementProps {
   selectedFloor: FloorUi | null;
+  onSelectRoom: (room: RoomUi) => void;
+  onEditRoom: (id: string) => void;
+  onDeleteRoom: (id: string) => void;
+  onAddRoom : ()=>void;
 }
 
-function RoomManagement({ selectedFloor }: RoomManagementProps) {
+function RoomManagement({ selectedFloor ,onSelectRoom, onEditRoom  , onDeleteRoom , onAddRoom }: RoomManagementProps) {
   const [searchValue, setSearchValue] = useState<string>("");
   const [statusFilter, setStatusFilter] = useState<RoomStatusFilter>("all");
   const [sortBy, setSortBy] = useState<RoomSortBy>("room_number_asc");
@@ -25,7 +30,7 @@ function RoomManagement({ selectedFloor }: RoomManagementProps) {
   }
   
   const filteredRooms = selectedFloor.rooms.filter((room) => {
-    const matchesSearch = room.roomNumber.toLowerCase().includes(searchValue.toLowerCase());
+    const matchesSearch = room.roomName.toLowerCase().includes(searchValue.toLowerCase());
   
     const matchesStatus =
       statusFilter === "all" ||
@@ -41,9 +46,9 @@ function RoomManagement({ selectedFloor }: RoomManagementProps) {
       case "room_number_asc":
         return a.roomNumber.localeCompare(b.roomNumber, undefined, { numeric: true });
       case "rent_asc":
-        return a.monthlyRent - b.monthlyRent;
+        return a.rentPerSeat - b.rentPerSeat;
       case "rent_desc":
-        return b.monthlyRent - a.monthlyRent;
+        return b.rentPerSeat - a.rentPerSeat;
       case "capacity_desc":
         return b.capacity - a.capacity;
       default:
@@ -64,9 +69,16 @@ function RoomManagement({ selectedFloor }: RoomManagementProps) {
       onStatusFilterChange={setStatusFilter}
       onSortByChange={setSortBy}
       onLayoutChange={setLayout}
+      onAddRoom={onAddRoom}
     />
 
-    <RoomList rooms={processedRooms}/>
+    <RoomView
+      rooms={processedRooms}
+      layout={layout}
+      onSelectRoom={onSelectRoom}
+      onEditRoom={onEditRoom}
+      onDeleteRoom={onDeleteRoom}
+    />
     </>
   );
 }

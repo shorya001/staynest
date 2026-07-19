@@ -1,6 +1,7 @@
 import ButtonIcon from "@/components/shared/ButtonIcon";
 import { Edit2, Trash2, Users } from "lucide-react";
 import type { RoomUi } from "../../types/room.ui.types";
+import { ROOM_TYPE_LABELS } from "../../constants/room.constants";
 
 interface RoomCardProps {
   room: RoomUi;
@@ -36,14 +37,6 @@ function getRoomStatus(room: RoomUi): RoomStatusInfo {
   };
 }
 
-const ROOM_TYPE_LABELS: Record<RoomUi["roomType"], string> = {
-  single: "Single Occupancy",
-  double: "Double Sharing",
-  triple: "Triple Sharing",
-  four: "Four Sharing",
-  custom: "Custom Sharing",
-};
-
 export default function RoomCard({
   room,
   onEdit,
@@ -73,7 +66,7 @@ export default function RoomCard({
 
         <div className="text-right shrink-0">
           <p className="text-sm font-bold text-foreground leading-none">
-            ₹{room.monthlyRent.toLocaleString("en-IN")}
+            ₹{room.rentPerSeat.toLocaleString("en-IN")}
           </p>
           <p className="text-[10px] text-muted-foreground mt-0.5">/month</p>
         </div>

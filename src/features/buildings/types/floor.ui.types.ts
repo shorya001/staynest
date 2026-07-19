@@ -23,3 +23,9 @@ export interface CreateFloorPayload {
   floor_number: number;
   building_id:string;
 }
+
+export interface updateFloorPayload{
+  floor_name: string;
+  floor_number: number;
+  building_id:string;
+}

@@ -11,7 +11,7 @@ export default function RoomStatsCards({ selectedFloor }: RoomStatsCardsProps) {
   ).length;
   const vacantCount = selectedFloor.totalCapacity - selectedFloor.occupiedCount;
   const revenue = selectedFloor.rooms.reduce(
-    (sum, r) => sum + (r.occupiedCount > 0 ? r.monthlyRent : 0),
+    (sum, r) => sum + (r.occupiedCount > 0 ? r.rentPerSeat : 0),
     0,
   );
 

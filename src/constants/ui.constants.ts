@@ -5,3 +5,4 @@ export const DEFAULT_LAYOUT_OPTIONS: LayoutOption[] = [
   { value: "card", icon: LayoutGrid },
   { value: "list", icon: List },
 ];
+

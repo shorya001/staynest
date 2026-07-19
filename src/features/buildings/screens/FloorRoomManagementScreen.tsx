@@ -59,13 +59,13 @@ function FloorRoomManagementScreen() {
   const handleCreateFloor = () => {
     setPanelEntity("FLOOR");
     setPanelMode("CREATE");
-    setSelectedId(buildingId || null); // Provides parent building context
+    setSelectedId(buildingId || null); 
   };
 
   const handleEditFloor = (id: string) => {
     setPanelEntity("FLOOR");
     setPanelMode("EDIT");
-    setSelectedId(id); // Sets the exact floor target to search for in cache
+    setSelectedId(id);
   };
   
   const handleClosePanel = () => {
@@ -73,6 +73,22 @@ function FloorRoomManagementScreen() {
     setPanelMode(null);
     setSelectedId(null);
   };
+
+  const handleCreateRoom = () =>{
+      setPanelEntity("ROOM");
+      setPanelMode("CREATE");
+      setSelectedId(floorId);
+  }
+
+  const handleEditRoom = (id:string)=> {
+     setPanelEntity("ROOM");
+     setPanelMode("EDIT");
+     setSelectedId(id);
+  }
+
+  const handleDeleteRoom = (id:string)=>{
+
+  }
 
   return (
     <div className="flex flex-col w-full h-auto bg-background">
@@ -110,8 +126,8 @@ function FloorRoomManagementScreen() {
             floors={buildingData.floors}
             selectedFloor={selectedFloor}
             onSelectFloor={handleSelectFloor}
-            onAddFloor={handleCreateFloor} // ⚡ CONNECTED: on* mapped to handle*
-            onEditFloor={handleEditFloor} // ⚡ CONNECTED: on* mapped to handle*
+            onAddFloor={handleCreateFloor} 
+            onEditFloor={handleEditFloor} 
           />
         </div>
 
@@ -131,7 +147,13 @@ function FloorRoomManagementScreen() {
             </Button>
           )}
 
-          <RoomManagement selectedFloor={selectedFloor} />
+          <RoomManagement 
+            selectedFloor={selectedFloor} 
+            onEditRoom={handleEditRoom}
+            onSelectRoom={()=>{}}
+            onDeleteRoom={handleDeleteRoom}
+            onAddRoom={handleCreateRoom}
+          />
         </div>
       </div>
       <FloorRoomSidePanel
